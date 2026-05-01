@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRX GHOST - HIGH PERFORMANCE</title>
+    <style>
+        :root {
+            --neon-green: #39FF14;
+            --ghost-white: #f0f0f0;
+            --dark-bg: #000000;
+            --panel-grey: #121212;
+        }
+
+        body {
+            margin: 0; padding: 0; background: #050505;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; font-family: 'Segoe UI', Roboto, sans-serif; color: white;
+            overflow: hidden;
+        }
+
+        /* PAINEL PRX GHOST */
+        #main-panel {
+            background: var(--dark-bg); 
+            width: 380px;
+            border-radius: 15px; 
+            border: 1px solid #1a1a1a;
+            box-shadow: 0 0 40px rgba(57, 255, 20, 0.05);
+            display: flex; flex-direction: column;
+            position: relative;
+        }
+
+        /* HEADER IDENTICO AO PRINT */
+        .header-top {
+            background: #080808; 
+            padding: 12px 15px; 
+            font-size: 10px;
+            display: flex; justify-content: space-between; 
+            color: #555; border-bottom: 1px solid #111;
+            letter-spacing: 1px;
+        }
+
+        /* SISTEMA DE ABAS EM BOTÕES */
+        .tabs {
+            display: flex; background: #000; padding: 8px; gap: 5px; 
+            justify-content: space-around;
+        }
+
+        .tab {
+            padding: 6px 12px; font-size: 10px; border-radius: 4px;
+            background: #111; cursor: pointer; color: #aaa;
+            text-transform: uppercase; border: 1px solid #1a1a1a;
+            transition: 0.3s;
+        }
+
+        .tab.active { 
+            background: var(--neon-green); 
+            color: #000; 
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* CONTEÚDO */
+        .tab-content { display: none; padding: 25px; min-height: 320px; }
+        .tab-content.active { display: block; }
+
+        .option-title { 
+            font-size: 11px; color: #666; margin-bottom: 20px; 
+            text-transform: uppercase; border-left: 3px solid var(--neon-green);
+            padding-left: 10px;
+        }
+
+        /* ITENS DE FUNÇÃO */
+        .item-list label { 
+            display: flex; align-items: center; margin-bottom: 18px; 
+            font-size: 14px; cursor: pointer; color: #ddd;
+        }
+
+        input[type="radio"], input[type="checkbox"] { 
+            accent-color: var(--neon-green); margin-right: 12px; transform: scale(1.2);
+        }
+
+        /* GERADOR DE SENSI */
+        select {
+            width: 100%; padding: 12px; background: #0a0a0a; border: 1px solid #222;
+            color: #fff; border-radius: 5px; margin-bottom: 15px; font-size: 14px;
+        }
+
+        #sensi-display {
+            background: #050505; border: 1px dashed var(--neon-green); 
+            padding: 15px; color: var(--neon-green); font-family: monospace;
+            font-size: 13px; margin-top: 10px; display: none;
+            border-radius: 5px; line-height: 1.6;
+        }
+
+        .btn-ghost {
+            background: var(--neon-green); color: #000; border: none;
+            width: 100%; padding: 14px; font-weight: bold; border-radius: 6px;
+            cursor: pointer; text-transform: uppercase; margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* FEEDBACK */
+        #status-bar {
+            position: fixed; bottom: 20px; background: var(--neon-green);
+            color: #000; padding: 10px 25px; border-radius: 50px;
+            font-weight: bold; font-size: 12px; display: none; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<div id="status-bar">FUNÇÃO APLICADA</div>
+
+<div id="main-panel">
+    <div class="header-top">
+        <span>PAINEL PRX GHOST - @prx.ghost.v1</span>
+        <span style="color: #ff4444;">DISPOSITIVO PROTEGIDO</span>
+    </div>
+    
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab(event, 'principal')">#Principal</div>
+        <div class="tab" onclick="switchTab(event, 'ia')">+ IA</div>
+        <div class="tab" onclick="switchTab(event, 'aimbot')">Aimbot</div>
+        <div class="tab" onclick="switchTab(event, 'sensi-tab')">Sensi</div>
+        <div class="tab" onclick="switchTab(event, 'info')">Info</div>
+    </div>
+
+    <div id="principal" class="tab-content active">
+        <div class="option-title">QUAL SERÁ O HS APLICADO?</div>
+        <div class="item-list">
+            <label><input type="radio" name="hs" checked> Cabeça (Injetado)</label>
+            <label><input type="radio" name="hs"> Pescoço (Bypass)</label>
+            <label><input type="radio" name="hs"> Peito (Velo 2.0)</label>
+        </div>
+        <div class="option-title">AUXÍLIO GHOST</div>
+        <div class="item-list">
+            <label><input type="checkbox" onchange="notify('Gelo Invertido')"> Gelo Invertido Instantâneo</label>
+            <label><input type="checkbox" onchange="notify('Ant-Lag')"> Anti-Lag Ghost</label>
+        </div>
+        <button class="btn-ghost" onclick="notify('CONFIGURAÇÕES SALVAS')">SALVAR NO REGEDIT</button>
+    </div>
+
+    <div id="ia" class="tab-content">
+        <div class="option-title">INJEÇÃO IA GHOST</div>
+        <div id="terminal" style="background:#000; height:120px; padding:10px; font-family:monospace; color:#0f0; font-size:11px; overflow:hidden; border:1px solid #111;">
+            > Aguardando varredura...
+        </div>
+        <button class="btn-ghost" style="background:#fff" onclick="runGhostIA()">EXECUTAR GHOST IA</button>
+    </div>
+
+    <div id="aimbot" class="tab-content">
+        <div class="option-title">COMBATE AVANÇADO</div>
+        <div class="item-list">
+            <label><input type="checkbox" onchange="notify('Aimlock')"> Aimlock 360º</label>
+            <label><input type="checkbox" onchange="notify('Holograma')"> Holograma Ghost (ESP)</label>
+            <label><input type="checkbox" onchange="notify('No Recoil')"> No Recoil 100%</label>
+        </div>
+    </div>
+
+    <div id="sensi-tab" class="tab-content">
+        <div class="option-title">GERADOR DE SENSI FAMOSOS (120-200)</div>
+        <select id="player-select">
+            <option value="freestyle">Freestyle</option>
+            <option value="black">BlackN444</option>
+            <option value="fantasma">Fantasma FF</option>
+            <option value="marechal">Marechal</option>
+            <option value="cerol">Cerol</option>
+            <option value="phzin">Phzin</option>
+            <option value="deusa">Deusa</option>
+            <option value="nobru">Nobru</option>
+            <option value="freitas">Freitas</option>
+            <option value="ghost">PRX Ghost Special</option>
+        </select>
+        
+        <button class="btn-ghost" onclick="generateSensi()">GERAR SENSIBILIDADE VIP</button>
+        <div id="sensi-display"></div>
+    </div>
+
+    <div id="info" class="tab-content">
+        <div class="option-title">SOBRE O PAINEL</div>
+        <p style="font-size:13px; color:#888;">NOME: <span style="color:#fff">PRX GHOST</span></p>
+        <p style="font-size:13px; color:#888;">VERSÃO: <span style="color:#fff">1.0 PRIVATE</span></p>
+        <p style="font-size:13px; color:#888;">CRIADOR: <span style="color:var(--neon-green)">PRX TEAM</span></p>
+        <p style="font-size:13px; color:#888;">VALIDADE: <span style="color:var(--neon-green)">VITALÍCIO</span></p>
+    </div>
+</div>
+
+<script>
+    function switchTab(evt, tabName) {
+        let contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+        
+        let tabs = document.getElementsByClassName("tab");
+        for (let i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+        
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    function generateSensi() {
+        const player = document.getElementById('player-select').options[document.getElementById('player-select').selectedIndex].text;
+        const display = document.getElementById('sensi-display');
+        
+        // Lógica para sensi entre 120 e 200
+        const rand = () => Math.floor(Math.random() * (200 - 120 + 1)) + 120;
+        
+        display.innerHTML = `
+            <strong>CONEXÃO: ${player.toUpperCase()}</strong><br>
+            GERAL: ${rand()}<br>
+            PONTO VERMELHO: ${rand()}<br>
+            MIRA 2X: ${rand()}<br>
+            MIRA 4X: ${rand()}<br>
+            DPI: ${Math.floor(Math.random() * 400 + 600)}<br>
+            BOTÃO: ${Math.floor(Math.random() * 15 + 40)}%
+        `;
+        display.style.display = 'block';
+        notify("SENSI GERADA");
+    }
+
+    function runGhostIA() {
+        const term = document.getElementById('terminal');
+        const frames = [
+            "> Localizando offsets...",
+            "> Injetando no process.dex",
+            "> Bypass Security: OK",
+            "> Armas Otimizadas: AK, M4, UMP",
+            "> GHOST IA ATIVADA COM SUCESSO!"
+        ];
+        term.innerHTML = "";
+        let i = 0;
+        let interval = setInterval(() => {
+            term.innerHTML += frames[i] + "<br>";
+            i++;
+            if(i >= frames.length) clearInterval(interval);
+        }, 600);
+    }
+
+    function notify(text) {
+        const bar = document.getElementById('status-bar');
+        bar.innerText = text;
+        bar.style.display = 'block';
+        setTimeout(() => { bar.style.display = 'none'; }, 2000);
+    }
+</script>
+
+</body>
+</html>
